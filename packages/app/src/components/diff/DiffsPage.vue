@@ -382,8 +382,16 @@ function refreshFromBanner() {
             <ReviewSummaries v-if="store?.reviews" :summaries="store.reviews.summaries" />
 
             <Suspense v-if="grouped?.overallSummary">
-              <Markdown :value="grouped?.overallSummary" class="border-b border-base px-4 pb-2 text-sm op-fade" />
+              <Markdown :value="grouped?.overallSummary" class="description-markdown border-b border-base px-4 pb-4 [&>*]:max-w-prose" />
             </Suspense>
+            <details v-for="older in grouped?.olderSummaries" :key="older.label" class="border-b border-base px-4 pb-4">
+              <summary class="cursor-pointer text-sm color-muted hover:color-base">
+                {{ older.label }}
+              </summary>
+              <Suspense>
+                <Markdown :value="older.summary" class="description-markdown pt-4 [&>*]:max-w-prose" />
+              </Suspense>
+            </details>
 
             <DiffGroup
               v-for="group in groups"
